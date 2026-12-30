@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="מדריך DNS מלא בעברית: מה כל שרת DNS ציבורי עושה, יתרונות וחסרונות, כתובות להעתקה, והפעלה ב-Windows, אנדרואיד ואייפון.">
 <link rel="icon" href="data:,">
 <title>מדריך DNS — מה כל שרת עושה ואיך מפעילים</title>
@@ -12,30 +12,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#eef4fa; --bg2:#e2edf7; --card:#ffffff; --card2:#f4f9fd;
-  --ink:#0b2239; --muted:#3d5a73; --line:#c9dcee;
-  --accent:#0369a1; --accent2:#0e7490; --accent-soft:#e0f2fe; --on-accent:#ffffff;
-  --good:#047857; --good-soft:#d1fae5; --bad:#b91c1c; --bad-soft:#fee2e2;
-  --warn:#92400e; --warn-soft:#fef3c7;
-  --chip:#ffffff; --shadow:0 10px 30px rgba(11,34,57,.10);
-  --code-bg:#0b2239; --code-ink:#a5f3fc;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#06121f; --bg2:#081a2c; --card:#0c2036; --card2:#0a1a2e;
-    --ink:#e8f3fc; --muted:#a9c3da; --line:#1d3d5c;
-    --accent:#38bdf8; --accent2:#22d3ee; --accent-soft:#0c2f4a; --on-accent:#032a42;
-    --good:#34d399; --good-soft:#06392b; --bad:#fca5a5; --bad-soft:#451a1a;
-    --warn:#fcd34d; --warn-soft:#3d2f07;
-    --chip:#0c2036; --shadow:0 12px 34px rgba(0,0,0,.45);
-    --code-bg:#04101e; --code-ink:#67e8f9;
-  }
+  color-scheme:dark;
+  --bg:#050e1a; --bg2:#071627; --card:#0d2138; --card2:#0a1c30;
+  --ink:#eaf4fd; --muted:#b3cadd; --line:#1e3f5f;
+  --accent:#38bdf8; --accent2:#2dd4bf; --accent-soft:#0c2f4a; --on-accent:#032a42;
+  --good:#34d399; --good-soft:#06392b; --bad:#fca5a5; --bad-soft:#451a1a;
+  --warn:#fcd34d; --warn-soft:#3d2f07;
+  --chip:#0d2138; --shadow:0 12px 34px rgba(0,0,0,.45);
+  --code-bg:#04101e; --code-ink:#67e8f9;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 html,body{overflow-x:clip}
-body{margin:0;font-family:"Heebo",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;
+html{background:#050e1a}
+body{margin:0;font-family:"Heebo",system-ui,sans-serif;background:linear-gradient(180deg,#071627,var(--bg) 420px);color:var(--ink);line-height:1.65;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace;direction:ltr;unicode-bidi:isolate}
 a{color:var(--accent);text-underline-offset:3px}
