@@ -208,7 +208,16 @@ footer .credit{font-weight:700;color:var(--ink);direction:ltr;unicode-bidi:isola
 .flow .step{min-width:0}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 tbody th{background:transparent}
-@media print{.toc,.tools,.goals,.tabs,#toast,.copy,#net{display:none}.panel{display:block}
+@media print{:root{--bg:#fff;--bg2:#fff;--card:#fff;--card2:#fff;--ink:#000;--muted:#333;--line:#999;
+  --accent:#0369a1;--accent2:#0e7490;--accent-soft:#fff;--good:#047857;--good-soft:#fff;--bad:#b91c1c;--bad-soft:#fff;
+  --warn:#92400e;--warn-soft:#fff;--chip:#fff;--code-bg:#fff;--code-ink:#000}
+  body{background:#fff;color:#000}
+  .toc,.tools,.goals,.tabs,#toast,.copy,#net,.empty{display:none!important}.panel{display:block}
+  .provider{display:flex!important}
+  code.block{border:1px solid #999}
+  kbd,.ui{background:none;color:#000}
+  .flow .arrow{color:#0369a1}
+  .tag,.note{border:1px solid #999}
   .hero{background:none;color:#000;border-bottom:2px solid #000}
   .hero h1 .dns{color:#0369a1}.hero p.lead,.hstat span,.flow .step span{color:#222}
   .hstat,.flow .step{background:none;border-color:#999}.flow .step b{color:#000}.hstat b{color:#0369a1}
@@ -227,7 +236,7 @@ tbody th{background:transparent}
     <div class="hero-stats" aria-label="נתוני המדריך">
       <div class="hstat"><b id="statProviders">–</b><span>ספקי DNS</span></div>
       <div class="hstat"><b id="statProfiles">–</b><span>שרתי DNS ופרופילים</span></div>
-      <div class="hstat"><b>4</b><span>מדריכי הפעלה: Windows · Android · iPhone · ראוטר ו-Mac</span></div>
+      <div class="hstat"><b>6</b><span>מדריכי הפעלה: Windows · Android · iPhone · ראוטר · Mac · דפדפן</span></div>
       <div class="hstat"><b>0 ₪</b><span>לכולם יש גרסה חינמית</span></div>
     </div>
     <div class="flow" aria-label="איך שאילתת DNS עובדת">
@@ -301,11 +310,11 @@ tbody th{background:transparent}
 
 <section id="providers">
   <h2>כל ספקי ה-DNS הציבוריים</h2>
-  <p class="sub">לכל ספק: מה הוא עושה, למי הוא מתאים, יתרונות וחסרונות, וכל הכתובות — IPv4, IPv6, וכתובות מוצפנות (DoH לאייפון ולדפדפן, DoT / Private DNS לאנדרואיד). לחץ ״העתק״ ליד כל כתובת.</p>
+  <p class="sub">לכל ספק: מה הוא עושה, למי הוא מתאים, יתרונות וחסרונות, וכל הכתובות — IPv4, IPv6, וכתובות מוצפנות (DoH ל-Windows, לאייפון ולדפדפן, DoT / Private DNS לאנדרואיד). לחץ ״העתק״ ליד כל כתובת.</p>
   <div class="tools">
     <div class="searchbox">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="search" type="search" aria-label="חיפוש ספק DNS" placeholder="חיפוש: שם ספק, כתובת (למשל 1.1.1.1), פרסומות, משפחה…" autocomplete="off">
+      <input id="search" type="search" aria-label="חיפוש ספק DNS" placeholder="חיפוש ספק, כתובת או תכונה…" autocomplete="off">
     </div>
     <div class="filters" role="group" aria-label="סינון לפי תכונה">
       <button type="button" class="filter" data-f="all" aria-pressed="true">הכול</button>
@@ -619,7 +628,7 @@ var PROVIDERS=[
  desc:"DNS אישי עם לוח בקרה משלך: בוחר רשימות חסימה, רואה סטטיסטיקות, מגדיר בקרת הורים ושעות, ומקבל כתובת אישית. חינם עד 300 אלף שאילתות בחודש (מספיק למכשיר-שניים), בתשלום מעבר לזה. דורש פתיחת חשבון — הכתובות אישיות לכל משתמש.",
  best:"מי שרוצה שליטה מלאה וסטטיסטיקות.",
  profiles:[
-  {name:"אישי — לפי החשבון שלך",what:"אחרי הרשמה מקבלים מזהה אישי. הכתובות נראות כך (החלף ID במזהה שלך):",v4:["45.90.28.0 + מזהה אישי","45.90.30.0 + מזהה אישי"],v6:[],doh:"https://dns.nextdns.io/המזהה-שלך",dot:"המזהה-שלך.dns.nextdns.io"}],
+  {name:"אישי — לפי החשבון שלך",what:"אחרי הרשמה מקבלים מזהה אישי. הכתובות נראות כך (החלף ID במזהה שלך):",v4:["45.90.28.<ID>","45.90.30.<ID>"],v6:[],doh:"https://dns.nextdns.io/<ID>",dot:"<ID>.dns.nextdns.io"}],
  pros:["שליטה מלאה: רשימות, קטגוריות, בקרת הורים","סטטיסטיקות ולוגים לפי בחירתך","אפליקציות ופרופילים לכל מערכת"],
  cons:["דורש חשבון","חינם רק עד 300 אלף שאילתות בחודש","הגדרה ראשונית לוקחת כמה דקות"],
  cmp:{addr:"אישי",ads:true,mal:true,fam:true,enc:true,account:true}},
@@ -645,28 +654,20 @@ var PROVIDERS=[
  cmp:{addr:"77.88.8.8",ads:false,mal:true,fam:true,enc:true,account:false}},
 
 {id:"level3",name:"Level3 / CenturyLink",who:"Lumen (Level3) · ארה״ב",tags:["speed","nofilter"],
- desc:"שרתי DNS של אחת מרשתות התשתית הגדולות בעולם. בלי סינון ובלי הצפנה — פשוט תרגום שמות מהיר ואמין, טוב כגיבוי.",
+ desc:"כתובות DNS ותיקות של רשת Level3 (כיום Lumen), אחת מרשתות התשתית הגדולות בעולם. בלי סינון ובלי הצפנה — תרגום שמות מהיר ואמין, טוב כגיבוי. שים לב: המפעיל לא מציג אותן כשירות ציבורי רשמי עם מדיניות פרטיות.",
  best:"גיבוי מהיר בלי סינון.",
  profiles:[
-  {name:"רגיל",what:"ללא סינון.",v4:["209.244.0.3","209.244.0.4"],v6:[],doh:"",dot:""}],
+  {name:"רגיל",what:"ללא סינון.",v4:["209.244.0.3","209.244.0.4"],v6:[],doh:"",dot:""},
+  {name:"חלופי — 4.2.2.x",what:"הכתובות המפורסמות של אותה רשת (קיימות גם 4.2.2.3–4.2.2.6). ללא סינון.",v4:["4.2.2.1","4.2.2.2"],v6:[],doh:"",dot:""}],
  pros:["תשתית ענקית ואמינה","מהיר"],
- cons:["אין הצפנה","אין סינון מכל סוג"],
+ cons:["אין הצפנה","אין סינון מכל סוג","לא שירות ציבורי רשמי — בלי התחייבות זמינות או פרטיות"],
  cmp:{addr:"209.244.0.3",ads:false,mal:false,fam:false,enc:false,account:false}},
-
-{id:"verisign",name:"Verisign Public DNS",who:"Verisign · ארה״ב",tags:["privacy","nofilter"],
- desc:"החברה שמנהלת את דומייני .com ו-.net מציעה DNS ציבורי עם דגש על פרטיות ויציבות, בלי סינון ובלי מכירת נתונים.",
- best:"פרטיות ויציבות, בלי סינון.",
- profiles:[
-  {name:"רגיל",what:"ללא סינון.",v4:["64.6.64.6","64.6.65.6"],v6:["2620:74:1b::1:1","2620:74:1c::2:2"],doh:"",dot:""}],
- pros:["מפעילת תשתית ה-DNS העולמית","מדיניות פרטיות טובה"],
- cons:["אין הצפנה רשמית","אין סינון"],
- cmp:{addr:"64.6.64.6",ads:false,mal:false,fam:false,enc:false,account:false}},
 
 {id:"alternate",name:"Alternate DNS",who:"Alternate DNS · ארה״ב",tags:["ads"],
  desc:"שירות קטן שמתמקד בחסימת פרסומות בלבד. עובד, אבל בלי הצפנה ועם תשתית קטנה בהרבה מ-AdGuard או Control D.",
  best:"חסימת פרסומות פשוטה.",
  profiles:[
-  {name:"חוסם פרסומות",what:"חוסם דומייני פרסומות.",v4:["76.76.19.19","76.223.122.150"],v6:[],doh:"",dot:""}],
+  {name:"חוסם פרסומות",what:"חוסם דומייני פרסומות.",v4:["76.76.19.19","76.223.122.150"],v6:["2602:fcbc::ad","2602:fcbc:2::ad"],doh:"",dot:""}],
  pros:["חסימת פרסומות בלי חשבון"],
  cons:["אין הצפנה","תשתית קטנה, פחות אמין מהמובילים"],
  cmp:{addr:"76.76.19.19",ads:true,mal:false,fam:false,enc:false,account:false}}
@@ -685,7 +686,7 @@ var PROVIDERS=[
  cmp:{addr:"86.54.11.1",ads:true,mal:true,fam:true,enc:true,account:false}},
 
 {id:"cira",name:"CIRA Canadian Shield",who:"CIRA · קנדה · ללא מטרות רווח",tags:["privacy","security","family","nofilter"],
- desc:"שירות של רשות הדומיינים הקנדית, ללא מטרות רווח. שלושה פרופילים: פרטי (בלי סינון), מוגן (מזיקים והונאות) ומשפחה. כתובת IP נשמרת עד 24 שעות בלבד לצורך אבטחה ואז נמחקת.",
+ desc:"שירות של רשות הדומיינים הקנדית, ללא מטרות רווח. שלושה פרופילים: פרטי (בלי סינון), מוגן (מזיקים והונאות) ומשפחה. נתוני שאילתה מזהים נשמרים בדרך כלל עד 24 שעות לצורך אבטחה ואז נמחקים.",
  best:"פרטיות ואבטחה מארגון ציבורי אמין.",
  profiles:[
   {name:"פרטי (Private)",what:"ללא סינון, רק תרגום שמות.",v4:["149.112.121.10","149.112.122.10"],v6:["2620:10a:80bb::10","2620:10a:80bc::10"],doh:"https://private.canadianshield.cira.ca/dns-query",dot:"private.canadianshield.cira.ca"},
@@ -699,19 +700,23 @@ var PROVIDERS=[
  desc:"שירות סינון תוכן שמיועד בעיקר למשפחות ולעסקים. הפרופיל החינמי חוסם תוכן למבוגרים ואתרים מסוכנים, בלי צורך בחשבון או בהתקנה.",
  best:"סינון משפחה פשוט בראוטר.",
  profiles:[
-  {name:"סינון תוכן",what:"חוסם תוכן למבוגרים ואתרים מסוכנים.",v4:["195.46.39.39","195.46.39.40"],v6:[],doh:"",dot:""}],
+  {name:"סינון תוכן",what:"חוסם תוכן למבוגרים ואתרים מסוכנים.",v4:["195.46.39.39","195.46.39.40"],v6:["2001:67c:2778::3939","2001:67c:2778::3940"],doh:"",dot:""}],
  pros:["סינון תוכן בלי חשבון","הגדרה פשוטה בראוטר"],
  cons:["אין הצפנה DoH/DoT","לא חוסם פרסומות","פחות מוכר מהמובילים"],
  cmp:{addr:"195.46.39.39",ads:false,mal:true,fam:true,enc:false,account:false}},
 
-{id:"ultradns",name:"UltraDNS (Neustar)",who:"Vercara / Neustar · ארה״ב",tags:["speed","nofilter"],
- desc:"תשתית DNS ותיקה של Neustar (כיום Vercara), שמפעילה גם את שרתי ה-DNS של חברות גדולות. הפרופיל הציבורי בלי סינון — יציב ומהיר.",
- best:"גיבוי יציב בלי סינון.",
+{id:"ultradns",name:"UltraDNS (Vercara)",who:"Vercara · לשעבר Neustar ו-Verisign · ארה״ב",tags:["speed","security","family","nofilter"],
+ desc:"שירות ה-DNS הציבורי הוותיק שעבר מ-Verisign ל-Neustar וכיום מופעל בידי Vercara (חלק מ-DigiCert). חמישה פרופילים: ללא סינון (הכתובות ההיסטוריות של Verisign), ביצועים, הגנת איומים, משפחה ועסקי. בלי הצפנה.",
+ best:"גיבוי יציב, או סינון משפחה בראוטר.",
  profiles:[
-  {name:"רגיל",what:"ללא סינון.",v4:["156.154.70.1","156.154.71.1"],v6:["2610:a1:1018::1","2610:a1:1019::1"],doh:"",dot:""}],
- pros:["תשתית מקצועית ויציבה","מהיר"],
- cons:["אין הצפנה","אין סינון"],
- cmp:{addr:"156.154.70.1",ads:false,mal:false,fam:false,enc:false,account:false}},
+  {name:"ללא סינון — לשעבר Verisign",what:"לא חוסם כלום. הכתובות ההיסטוריות 64.6.64.6 / 64.6.65.6.",v4:["64.6.64.6","64.6.65.6"],v6:["2620:74:1b::1:1","2620:74:1c::2:2"],doh:"",dot:""},
+  {name:"ביצועים (Reliability & Performance)",what:"ללא סינון, דגש על מהירות וזמינות (קיים גם זוג נוסף: 156.154.70.5 / 156.154.71.5).",v4:["156.154.70.1","156.154.71.1"],v6:["2610:a1:1018::1","2610:a1:1019::1"],doh:"",dot:""},
+  {name:"הגנת איומים (Threat Protection)",what:"חוסם מזיקים, כופרות, ריגול והונאות.",v4:["156.154.70.2","156.154.71.2"],v6:["2610:a1:1018::2","2610:a1:1019::2"],doh:"",dot:""},
+  {name:"משפחה (Family Secure)",what:"הגנת איומים + הימורים, תוכן למבוגרים, אלימות ושנאה.",v4:["156.154.70.3","156.154.71.3"],v6:["2610:a1:1018::3","2610:a1:1019::3"],doh:"",dot:""},
+  {name:"עסקי (Business Secure)",what:"הכול מהמשפחה + משחקים, סמים, אלכוהול ופרוקסי אנונימי.",v4:["156.154.70.4","156.154.71.4"],v6:["2610:a1:1018::4","2610:a1:1019::4"],doh:"",dot:""}],
+ pros:["תשתית מקצועית ויציבה","חמישה פרופילים, כולל משפחה ועסקי"],
+ cons:["אין הצפנה DoH/DoT","לא חוסם פרסומות"],
+ cmp:{addr:"156.154.70.1",ads:false,mal:true,fam:true,enc:false,account:false}},
 
 {id:"dnswatch",name:"DNS.WATCH",who:"DNS.WATCH · גרמניה",tags:["privacy","nofilter"],
  desc:"שירות גרמני שמתחייב לא לשמור לוגים ולא לצנזר — תשובות נקיות כמו שהן. תשתית קטנה יותר מהענקים, אז לפעמים איטי יותר.",
@@ -723,13 +728,13 @@ var PROVIDERS=[
  cmp:{addr:"84.200.69.80",ads:false,mal:false,fam:false,enc:false,account:false}},
 
 {id:"fdn",name:"FDN — French Data Network",who:"FDN · צרפת · עמותה",tags:["privacy","nofilter"],
- desc:"ספק האינטרנט העמותתי הוותיק בצרפת מפעיל DNS ציבורי מתוך עיקרון של אינטרנט חופשי ונייטרלי. בלי סינון, בלי לוגים מסחריים.",
+ desc:"ספק האינטרנט העמותתי הוותיק בצרפת מפעיל DNS ציבורי מוצפן מתוך עיקרון של אינטרנט חופשי ונייטרלי. בלי סינון ובלי לוגים מסחריים. הכתובות הרגילות (80.67.169.12 / 80.67.169.40) שמורות לחברי העמותה — לציבור פתוח רק השירות המוצפן.",
  best:"ערכי פרטיות ונייטרליות רשת.",
  profiles:[
-  {name:"רגיל",what:"ללא סינון.",v4:["80.67.169.12","80.67.169.40"],v6:["2001:910:800::12","2001:910:800::40"],doh:"",dot:""}],
- pros:["עמותה, לא חברה מסחרית","נייטרלי, בלי צנזורה"],
- cons:["שרתים בצרפת בלבד","אין הצפנה רשמית"],
- cmp:{addr:"80.67.169.12",ads:false,mal:false,fam:false,enc:false,account:false}},
+  {name:"רגיל מוצפן",what:"ללא סינון. לציבור — רק ב-DoH/DoT (קיים גם ns1.fdn.fr).",v4:[],v6:[],doh:"https://ns0.fdn.fr/dns-query",dot:"ns0.fdn.fr"}],
+ pros:["עמותה, לא חברה מסחרית","נייטרלי, בלי צנזורה","DoH + DoT"],
+ cons:["שרתים בצרפת בלבד","אין DNS רגיל לציבור — מוצפן בלבד"],
+ cmp:{addr:"ns0.fdn.fr",ads:false,mal:false,fam:false,enc:true,account:false}},
 
 {id:"digitale",name:"Digitale Gesellschaft",who:"Digitale Gesellschaft · שווייץ · עמותה",tags:["privacy","nofilter"],
  desc:"עמותה שווייצרית לזכויות דיגיטליות שמפעילה DNS ציבורי מוצפן בלי לוגים. בחירה טובה למי שמחפש פרטיות שווייצרית עם הצפנה.",
@@ -741,14 +746,14 @@ var PROVIDERS=[
  cmp:{addr:"185.95.218.42",ads:false,mal:false,fam:false,enc:true,account:false}},
 
 {id:"libredns",name:"LibreDNS",who:"LibreOps · יוון",tags:["privacy","ads","nofilter"],
- desc:"שירות קהילתי יווני עם דגש על פרטיות: בלי לוגים, עם גרסה שחוסמת פרסומות ומעקבים (noads).",
+ desc:"שירות קהילתי יווני עם דגש על פרטיות: בלי לוגים, מוצפן בלבד, עם גרסה שחוסמת פרסומות ומעקבים (noads).",
  best:"פרטיות קהילתית עם חסימת פרסומות.",
  profiles:[
-  {name:"רגיל",what:"ללא סינון, בלי לוגים.",v4:["116.202.176.26",""],v6:[],doh:"https://doh.libredns.gr/dns-query",dot:"dot.libredns.gr"},
+  {name:"רגיל מוצפן",what:"ללא סינון, בלי לוגים — רק ב-DoH/DoT. הכתובת 116.202.176.26 אינה DNS רגיל (פורט 53) ואסור להגדיר אותה כשרת DNS במחשב או בראוטר.",v4:[],v6:[],doh:"https://doh.libredns.gr/dns-query",dot:"dot.libredns.gr"},
   {name:"noads — חוסם פרסומות",what:"חוסם פרסומות ומעקבים — רק בכתובת המוצפנת (DoH/DoT), לא ב-IP הרגיל.",v4:["",""],v6:[],doh:"https://doh.libredns.gr/noads",dot:"noads.libredns.gr"}],
  pros:["בלי לוגים","גרסת חסימת פרסומות"],
- cons:["שרת יחיד, תשתית קטנה","אין כתובת משנית"],
- cmp:{addr:"116.202.176.26",ads:true,mal:false,fam:false,enc:true,account:false}},
+ cons:["שרת יחיד, תשתית קטנה","אין DNS רגיל — מוצפן בלבד, בלי כתובת משנית"],
+ cmp:{addr:"doh.libredns.gr",ads:true,mal:false,fam:false,enc:true,account:false}},
 
 {id:"hurricane",name:"Hurricane Electric",who:"Hurricane Electric · ארה״ב",tags:["speed","nofilter"],
  desc:"אחת מרשתות התשתית הגדולות בעולם. כתובת אחת קלה לזכור, בלי סינון — טוב כגיבוי או לבדיקות IPv6.",
@@ -772,9 +777,9 @@ var PROVIDERS=[
  desc:"ה-DNS הציבורי של Tencent, מהיר באסיה עם תמיכת DoH. כמו AliDNS — בעלות סינית שצריך לקחת בחשבון.",
  best:"מהירות באסיה, גיבוי נוסף.",
  profiles:[
-  {name:"רגיל",what:"ללא סינון.",v4:["119.29.29.29",""],v6:[],doh:"https://doh.pub/dns-query",dot:"dot.pub"}],
+  {name:"רגיל",what:"ללא סינון.",v4:["119.29.29.29",""],v6:["2402:4e00::","2402:4e00:1::"],doh:"https://doh.pub/dns-query",dot:"dot.pub"}],
  pros:["מהיר באסיה","DoH נתמך"],
- cons:["חברה סינית — שיקול פרטיות","אין כתובת משנית רשמית"],
+ cons:["חברה סינית — שיקול פרטיות","אין כתובת IPv4 משנית רשמית"],
  cmp:{addr:"119.29.29.29",ads:false,mal:false,fam:false,enc:true,account:false}}
 
 ];
@@ -790,6 +795,7 @@ var PICKS={
 
 /* ============ render ============ */
 var TAG_HE={speed:"מהיר",privacy:"פרטיות",ads:"חוסם פרסומות",security:"אבטחה",family:"משפחה",nofilter:"ללא סינון"};
+function normHe(t){return t.replace(/ך/g,"כ").replace(/ם/g,"מ").replace(/ן/g,"נ").replace(/ף/g,"פ").replace(/ץ/g,"צ")}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
 function addrRow(label,val){
   if(!val)return "";
@@ -810,13 +816,16 @@ function profileHTML(p){
 var grid=document.getElementById("providerGrid");
 grid.innerHTML=PROVIDERS.map(function(p){
   var tags=p.tags.map(function(t){return '<span class="tag'+(t==="family"?" family":t==="ads"?" ads":"")+'">'+TAG_HE[t]+'</span>'}).join("");
-  var TAG_KEYS={speed:"מהיר מהירות speed fast",privacy:"פרטיות לוגים privacy",ads:"חסימת פרסומות חוסם פרסומות מעקבים ads adblock",
-    security:"חסימת מזיקים מזיקים הונאות אבטחה malware phishing",family:"משפחה ילדים סינון משפחה הגנת ילדים family kids",nofilter:"ללא סינון בלי סינון unfiltered"};
+  var TAG_KEYS={speed:"מהיר מהירות speed fast",privacy:"פרטיות לוגים privacy",ads:"חסימת פרסומות פרסומת חוסם פרסומות מעקבים מעקב ads adblock",
+    security:"חסימת מזיקים מזיקים הונאות הונאה אבטחה malware phishing",family:"משפחה ילדים ילד סינון משפחה הגנת ילדים family kids",nofilter:"ללא סינון בלי סינון unfiltered"};
   /* cons are deliberately excluded: "לא חוסם פרסומות" must not match a search for פרסומות */
   var searchText=(p.name+" "+p.who+" "+p.desc+" "+p.best+" "+p.pros.join(" ")+" "+
     p.tags.map(function(t){return TAG_HE[t]+" "+TAG_KEYS[t]}).join(" ")+" "+
     p.profiles.map(function(pr){return pr.name+" "+pr.what+" "+pr.v4.join(" ")+" "+(pr.v6||[]).join(" ")+" "+
-      (pr.doh||"")+" "+(pr.dot||"")+((pr.doh||pr.dot)?" doh dot מוצפן private dns":"")}).join(" ")).toLowerCase();
+      (pr.doh||"")+" "+(pr.dot||"")+(pr.doh?" doh מוצפן הצפנה אייפון iphone דפדפן windows":"")+
+      (pr.dot?" dot מוצפן הצפנה אנדרואיד android private dns":"")}).join(" ")+" "+
+    (p.cmp.account?"חשבון הרשמה":"ללא חשבון בלי חשבון בלי הרשמה חינם חינמי")).toLowerCase();
+  searchText=normHe(searchText);
   return '<article class="provider" id="prov-'+p.id+'" data-tags="'+p.tags.join(" ")+'" data-search="'+esc(searchText)+'">'+
     '<div class="p-head"><div><h3>'+esc(p.name)+'</h3><div class="who">'+esc(p.who)+'</div></div></div>'+
     '<div class="tags">'+tags+'</div>'+
@@ -854,7 +863,11 @@ function applyFilter(){
   document.getElementById("empty").classList.toggle("show",shown===0);
 }
 var searchInput=document.getElementById("search");
-searchInput.addEventListener("input",function(e){query=e.target.value.trim().toLowerCase().replace(/[\u05f3\u05f4"'`]/g,"");applyFilter()});
+searchInput.addEventListener("input",function(e){
+  query=normHe(e.target.value.trim().toLowerCase().replace(/[\u05f3\u05f4"'`]/g,""))
+    .split(/\s+/).map(function(t){return t.replace(/^[^\w\u0590-\u05FF]+|[^\w\u0590-\u05FF]+$/g,"")})
+    .filter(Boolean).join(" ");
+  applyFilter()});
 searchInput.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&searchInput.value){searchInput.value="";query="";applyFilter()}
 });
@@ -938,7 +951,7 @@ document.addEventListener("click",function(e){
     navigator.clipboard.writeText(text).then(done,function(){fallback()});
   }else fallback();
   function fallback(){
-    var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";ta.style.fontSize="16px";
+    var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.top="0";ta.style.left="0";ta.style.opacity="0";ta.style.fontSize="16px";
     document.body.appendChild(ta);ta.select();
     try{if(document.execCommand("copy"))done();else showToast("ההעתקה נכשלה — העתק ידנית: "+text)}catch(err){showToast("ההעתקה נכשלה — העתק ידנית: "+text)}
     document.body.removeChild(ta);
@@ -963,12 +976,13 @@ pickResult.addEventListener("click",function(e){
   card.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
   flashProvider(card);
 });
-if(location.hash.indexOf("#prov-")===0){var _init=document.getElementById(location.hash.slice(1));if(_init)flashProvider(_init)}
+if(location.hash.indexOf("#prov-")===0){var _init=document.getElementById(location.hash.slice(1));
+  if(_init){flashProvider(_init);setTimeout(function(){_init.scrollIntoView({block:"start"})},0)}}
 window.addEventListener("hashchange",function(){
   var id=location.hash.slice(1),el=null;
   try{el=document.getElementById(decodeURIComponent(id))}catch(err){el=document.getElementById(id)}
   if(el&&el.classList.contains("provider")){
-    if(el.style.display==="none")clearSearchAndFilter();
+    if(el.style.display==="none"){clearSearchAndFilter();el.scrollIntoView({block:"start"})}
     flashProvider(el);
   }
 });
